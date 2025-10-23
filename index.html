@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTAURANTE LA MESA SALVAJE | Ficticio - LinkTree</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff3e3e;
+            --secondary: #3eff5c;
+            --accent: #3e7cff;
+            --background: #fff9c4;
+            --text: #1a1a1a;
+            --border-width: 4px;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff3e3e' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .container {
+            max-width: 600px;
+        }
+
+        .header-section {
+            background-color: var(--primary);
+            border: var(--border-width) solid var(--text);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 8px 8px 0 var(--text);
+            transform: rotate(-1deg);
+            position: relative;
+        }
+
+        .header-section::after {
+            content: "¡SABORES EXTRAORDINARIOS!";
+            position: absolute;
+            bottom: -15px;
+            right: -10px;
+            background: var(--secondary);
+            color: var(--text);
+            padding: 5px 10px;
+            font-weight: bold;
+            border: var(--border-width) solid var(--text);
+            transform: rotate(2deg);
+            font-size: 0.8rem;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border: var(--border-width) solid var(--text);
+            box-shadow: 6px 6px 0 var(--text);
+            transform: rotate(2deg);
+            background-color: white;
+        }
+
+        .restaurant-name {
+            font-weight: 900;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin: 15px 0 5px;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .restaurant-tagline {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            background-color: var(--secondary);
+            display: inline-block;
+            padding: 5px 10px;
+            border: var(--border-width) solid var(--text);
+            transform: rotate(-1deg);
+        }
+
+        .restaurant-description {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            border-left: var(--border-width) solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .link-card {
+            background-color: white;
+            border: var(--border-width) solid var(--text);
+            margin-bottom: 20px;
+            transition: all 0.2s;
+            box-shadow: 6px 6px 0 var(--text);
+            transform: rotate(0.5deg);
+        }
+
+        .link-card:nth-child(even) {
+            transform: rotate(-0.5deg);
+        }
+
+        .link-card:hover {
+            transform: translate(-4px, -4px) rotate(0deg);
+            box-shadow: 10px 10px 0 var(--text);
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .link-btn:hover::before {
+            left: 100%;
+        }
+
+        .link-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .link-text {
+            flex-grow: 1;
+        }
+
+        .link-badge {
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 0;
+            border: 2px solid var(--text);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .social-section {
+            background-color: var(--accent);
+            border: var(--border-width) solid var(--text);
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 6px 6px 0 var(--text);
+            transform: rotate(1deg);
+        }
+
+        .social-title {
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: var(--border-width) solid var(--text);
+            color: var(--text);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 4px 4px 0 var(--text);
+        }
+
+        .social-icon:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--text);
+            color: var(--text);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            border-top: var(--border-width) solid var(--text);
+            font-weight: bold;
+            background-color: var(--secondary);
+        }
+
+        /* Colores específicos para cada botón */
+        .btn-reserva {
+            background-color: #ffeb3b;
+        }
+
+        .btn-reserva:hover {
+            background-color: #fdd835;
+        }
+
+        .btn-menu {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn-menu:hover {
+            background-color: #388e3c;
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+            color: white;
+        }
+
+        .btn-instagram {
+            background-color: #e4405f;
+            color: white;
+        }
+
+        .btn-instagram:hover {
+            background-color: #c13584;
+            color: white;
+        }
+
+        .btn-ubicacion {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .btn-ubicacion:hover {
+            background-color: #f57c00;
+            color: white;
+        }
+
+        .btn-resenas {
+            background-color: #9c27b0;
+            color: white;
+        }
+
+        .btn-resenas:hover {
+            background-color: #7b1fa2;
+            color: white;
+        }
+
+        /* Efectos de animación */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0.5deg); }
+            50% { transform: translateY(-5px) rotate(-0.5deg); }
+        }
+
+        .header-section {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .restaurant-name {
+                font-size: 2rem;
+            }
+            
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .link-btn {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado con información del restaurante -->
+        <div class="header-section text-center">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Restaurante La Mesa Salvaje" class="profile-img rounded-circle">
+            <h1 class="restaurant-name">LA MESA SALVAJE</h1>
+            <div class="restaurant-tagline">SABORES AUDACES • EXPERIENCIAS ÚNICAS</div>
+            <p class="restaurant-description">Cocina fusión con ingredientes locales en un ambiente vanguardista. ¡Descubre nuestra propuesta gastronómica!</p>
+        </div>
+
+        <!-- Botones de acción principales -->
+        <div class="link-card btn-reserva">
+            <a href="#" class="link-btn">
+                <div class="link-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="link-text">RESERVAR MESA</div>
+                <div class="link-badge">¡NUEVO!</div>
+            </a>
+        </div>
+
+        <div class="link-card btn-menu">
+            <a href="#" class="link-btn">
+                <div class="link-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="link-text">VER MENÚ COMPLETO</div>
+                <div class="link-badge">ACTUALIZADO</div>
+            </a>
+        </div>
+
+        <div class="link-card btn-whatsapp">
+            <a href="#" class="link-btn">
+                <div class="link-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="link-text">PEDIR POR WHATSAPP</div>
+                <div class="link-badge">RÁPIDO</div>
+            </a>
+        </div>
+
+        <!-- Botones secundarios -->
+        <div class="link-card btn-ubicacion">
+            <a href="#" class="link-btn">
+                <div class="link-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="link-text">UBICACIÓN Y HORARIOS</div>
+            </a>
+        </div>
+
+        <div class="link-card btn-resenas">
+            <a href="#" class="link-btn">
+                <div class="link-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="link-text">LEER RESEÑAS</div>
+            </a>
+        </div>
+
+        <div class="link-card btn-instagram">
+            <a href="#" class="link-btn">
+                <div class="link-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="link-text">VER FOTOS EN INSTAGRAM</div>
+                <div class="link-badge">+2K</div>
+            </a>
+        </div>
+
+        <!-- Sección de redes sociales -->
+        <div class="social-section">
+            <div class="social-title">SÍGUENOS EN REDES</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="#" class="social-icon">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Pie de página -->
+        <div class="footer">
+            <p>© 2025 LA MESA SALVAJE • TODOS LOS DERECHOS RESERVADOS</p>
+            <p>📍 Calle Sabores 123, Ciudad Gastronómica</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Efectos interactivos adicionales
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.link-btn');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Efecto de "clic" visual
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                    
+                    // En un caso real, aquí iría la navegación a la URL correspondiente
+                    e.preventDefault();
+                    alert(`En una implementación real, esto te llevaría a: ${this.querySelector('.link-text').textContent}`);
+                });
+            });
+
+            // Efecto de aparición escalonada para las tarjetas
+            const cards = document.querySelectorAll('.link-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = '';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>
